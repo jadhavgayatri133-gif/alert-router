@@ -44,7 +44,16 @@ MongoDB (Atlas), Express.js, React (Vite), Node.js, Mongoose, Jest and Supertest
 - GET /api/oncall : on-call order
 
 ## Screenshots
-Add screenshots in a `screenshots/` folder and link them here: dashboard, duplicate alert (count 2), validation error, escalation, passing tests.
+![Dashboard](screenshots/dashboard.png)
+
+![Duplicate alert](screenshots/duplicate.png)
+
+![Validation error](screenshots/validation.png)
+
+![Passing tests](screenshots/tests.png)
+
+![Escalation](screenshots/escalation.png)
 
 ## AI development experience (Code0)
 Write here, in your own words, how you used Code0 and 3-5 specific tasks, for each: what you asked, what it produced, and what you checked or changed.
+
