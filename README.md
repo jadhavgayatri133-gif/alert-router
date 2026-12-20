@@ -54,6 +54,8 @@ MongoDB (Atlas), Express.js, React (Vite), Node.js, Mongoose, Jest and Supertest
 
 ![Escalation](screenshots/escalation.png)
 
+![Alert history](screenshots/history.png)
+
 ## AI development experience (Code0)
 
 I used the Code0 VS Code extension for three tasks. My first attempt failed because Code0 searched the whole machine for the project folder and used up the daily free limit of its model. After that I opened the project folder in VS Code and wrote short prompts that name the exact files and tell Code0 not to run commands.
@@ -75,3 +77,4 @@ I used the Code0 VS Code extension for three tasks. My first attempt failed beca
 
 ## Other AI help
 I used Claude for setup problems (MongoDB connection string, Atlas IP access list, folder structure), for the first version of the tests, and for fixing the Task 3 bugs. I ran every command myself and I can explain the duplicate merging, the escalation timer, the validation and the tests.
+

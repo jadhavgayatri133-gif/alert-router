@@ -14,7 +14,7 @@ async function request(path, options) {
   return data;
 }
 
-function countdownText(alert, now) {
+function countdownText(alert, now, lastLevel) { if (lastLevel >= 0 && alert.escalationLevel >= lastLevel) return "last on-call reached";
   const delay = (DELAYS[alert.severity] || DELAYS.low) * 1000;
   const end = new Date(alert.lastAssignedAt).getTime() + delay;
   const left = Math.max(0, Math.ceil((end - now) / 1000));
@@ -103,7 +103,7 @@ export default function App() {
           <div className="chips">
             {team.map((m, i) => (
               <span key={m._id} className="chip-wrap">
-                {i > 0 && <span className="arrow">?</span>}
+                {i > 0 && <span className="arrow">&rarr;</span>}
                 <span className="chip">{m.name}</span>
               </span>
             ))}
@@ -182,7 +182,7 @@ export default function App() {
 
               <div className="alert-meta">
                 <span>Assigned to <strong>{a.assignedTo || "nobody"}</strong></span>
-                {a.status === "open" && <span className="countdown">{countdownText(a, now)}</span>}
+                {a.status === "open" && <span className="countdown">{countdownText(a, now, team.length - 1)}</span>}
               </div>
 
               <div className="actions">
@@ -216,3 +216,4 @@ export default function App() {
     </>
   );
 }
+
