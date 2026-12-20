@@ -8,6 +8,7 @@ mongoose
   .then(() => {
     console.log("MongoDB connected");
     startEscalation();
-    app.listen(5000, () => console.log("Server on 5000"));
+    const PORT = process.env.PORT || 5000; app.listen(PORT, () => console.log("Server on " + PORT));
   })
   .catch((err) => console.error("DB error:", err.message));
+

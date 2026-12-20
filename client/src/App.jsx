@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 
-const API = "http://localhost:5000/api";
+const API = (import.meta.env.VITE_API_URL || "http://localhost:5000") + "/api";
 
 // same delays as server/escalation.js, in seconds
 const DELAYS = { critical: 120, high: 300, medium: 300, low: 600 };
@@ -216,4 +216,5 @@ export default function App() {
     </>
   );
 }
+
 
