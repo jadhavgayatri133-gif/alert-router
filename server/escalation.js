@@ -21,6 +21,7 @@ async function runEscalation() {
     alert.escalationLevel = next;
     alert.assignedTo = team[next].name;
     alert.lastAssignedAt = new Date();
+    alert.history.push({ event: "escalated", note: `moved to ${team[next].name}` });
     await alert.save();
   }
 }

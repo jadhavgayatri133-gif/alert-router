@@ -10,6 +10,13 @@ const alertSchema = new mongoose.Schema(
     assignedTo: { type: String, default: null },
     escalationLevel: { type: Number, default: 0 },
     lastAssignedAt: { type: Date, default: Date.now },
+    history: [
+      {
+        event: { type: String },
+        note: { type: String },
+        at: { type: Date, default: Date.now },
+      },
+    ],
   },
   { timestamps: true }
 );

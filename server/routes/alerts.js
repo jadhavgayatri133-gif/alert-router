@@ -27,6 +27,7 @@ router.post("/", async (req, res) => {
 
     if (existing) {
       existing.count += 1;
+      existing.history.push({ event: "duplicate_merged", note: `count is now ${existing.count}` });
       await existing.save();
       return res.status(200).json({ duplicate: true, alert: existing });
     }
@@ -37,6 +38,7 @@ router.post("/", async (req, res) => {
       message,
       severity,
       assignedTo: first ? first.name : null,
+      history: [{ event: "created", note: `assigned to ${first ? first.name : null}` }],
     });
     res.status(201).json({ duplicate: false, alert });
   } catch (err) {
@@ -62,6 +64,8 @@ function changeStatus(status) {
       }
       const alert = await Alert.findByIdAndUpdate(req.params.id, { status }, { new: true });
       if (!alert) return res.status(404).json({ error: "alert not found" });
+      alert.history.push({ event: status, note: status });
+      await alert.save();
       res.json(alert);
     } catch (err) {
       res.status(500).json({ error: "server error" });
