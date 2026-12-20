@@ -8,9 +8,10 @@ When a service fails, the same alert can arrive many times and nobody may react.
 ## Features
 - Create alerts through `POST /api/alerts` (service, message, severity)
 - Duplicate merging: the same service and message within 10 minutes (while open or acknowledged) only increases the alert count
-- Escalation: an open alert not acknowledged for 5 minutes moves to the next on-call person (checked every 30 seconds)
+- Escalation: an open alert that nobody acknowledges moves to the next on-call person. The delay depends on severity (critical 2 min, high 5, medium 5, low 10) and is checked every 30 seconds
 - Acknowledge and Resolve actions
-- React dashboard that refreshes every 5 seconds and shows the on-call order
+- Alert history for every alert (created, duplicate_merged, acknowledged, resolved, escalated)
+- React dashboard (Apple-style, light and dark mode) that refreshes every 5 seconds: on-call order, stat cards, search and filters, a test alert form and a live escalation countdown
 - Validation (400 for missing or invalid fields, 404 for unknown alert) and error handling
 
 ## Technologies
