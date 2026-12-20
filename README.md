@@ -63,18 +63,17 @@ I used the Code0 VS Code extension for three tasks. My first attempt failed beca
 ### Task 1: Severity-based escalation
 - Prompt: make the escalation delay in server/escalation.js depend on severity (critical 2 min, high 5, medium 5, low 10).
 - Result: Code0 added a delay table and a per-alert check. It also claimed it had fixed a bug, but the old code was not buggy (the existing escalation test passed before the change), so I ignored that claim.
-- What I checked: I ran the existing tests and added two new tests (a critical alert escalates after 3 minutes, a low alert does not).
+- What I checked: I ran the existing tests and added two new tests (a critical alert escalates after 3 minutes, a low alert does not). All tests passed.
 
 ### Task 2: Alert history
 - Prompt: add a history array to the Alert model and record created, duplicate_merged, acknowledged, resolved and escalated events.
 - Result: Code0 edited the model, the routes and the escalation file correctly. For acknowledge and resolve it used the same text for event and note, which is redundant.
-- What I checked: I read all three edited files and wrote a test for the order of the history events.
+- What I checked: I read all three edited files and tested the feature in the dashboard: the History view shows created, duplicate_merged, acknowledged and escalated entries.
 
 ### Task 3: Apple-style dashboard
 - Prompt: rewrite App.jsx and App.css with an Apple-style design, stat cards, filters, a test alert form, an escalation countdown and a history view.
-- Result: the first version had bugs: React was used without an import, a style block caused a parse error in Vite, the test alert form always sent empty values, the history toggle was missing and App.css contained Tailwind directives although the project does not use Tailwind. Its summary also said it ran no terminal commands, which was not true.
-- What I did: I found these bugs from the Vite error and by reading the code, rewrote the component and the CSS, and tested the page by sending alerts, merging duplicates, acknowledging, resolving and using the filters.
+- Result: the first version did not work. Vite showed a parse error, and when I reviewed the code I found more problems: React was used without an import, the test alert form always sent empty values, the history toggle was missing and App.css contained Tailwind directives although the project does not use Tailwind. Its summary also said it ran no terminal commands, which was not true.
+- What I did: I rewrote the component and the CSS (with help from Claude) and tested the page by sending alerts, merging duplicates, acknowledging, resolving, using the filters and watching an alert escalate from Gayatri to Rahul to Priya.
 
 ## Other AI help
-I used Claude for setup problems (MongoDB connection string, Atlas IP access list, folder structure), for the first version of the tests, and for fixing the Task 3 bugs. I ran every command myself and I can explain the duplicate merging, the escalation timer, the validation and the tests.
-
+I also used Claude for setup problems (MongoDB connection string, Atlas IP access list, folder structure), for the first version of the tests, and for fixing the Task 3 bugs. I ran every command myself and I can explain the duplicate merging, the escalation timer, the validation and the tests.
