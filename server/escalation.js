@@ -1,16 +1,21 @@
 const Alert = require("./models/Alert");
 const OnCall = require("./models/OnCall");
 
-const ESCALATE_AFTER_MS = 5 * 60 * 1000;
+const ESCALATE_AFTER_MS = {
+  critical: 2 * 60 * 1000, // 2 min
+  high: 5 * 60 * 1000,     // 5 min
+  medium: 5 * 60 * 1000,   // 5 min
+  low: 10 * 60 * 1000,     // 10 min
+};
 
-// 5 min se open alerts ko agle on-call ko do
 async function runEscalation() {
-  const cutoff = new Date(Date.now() - ESCALATE_AFTER_MS);
-  const stale = await Alert.find({ status: "open", lastAssignedAt: { $lte: cutoff } });
   const team = await OnCall.find().sort({ order: 1 });
   if (team.length === 0) return;
 
-  for (const alert of stale) {
+  for (const alert of await Alert.find({ status: "open" })) {
+    const delay = ESCALATE_AFTER_MS[alert.severity] || ESCALATE_AFTER_MS.low;
+    const cutoff = new Date(Date.now() - delay);
+    if (alert.lastAssignedAt >= cutoff) continue;
     const next = Math.min(alert.escalationLevel + 1, team.length - 1);
     if (next === alert.escalationLevel) continue;
     alert.escalationLevel = next;
