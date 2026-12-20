@@ -2,6 +2,11 @@
 
 A small MERN app that routes incident alerts to the right on-call person. It reduces alert noise by merging duplicate alerts and escalates alerts that nobody acknowledges.
 
+## Live demo
+https://YOUR-VERCEL-LINK
+
+The free hosting sleeps when idle, so the first load can be slow and escalation only runs while the server is awake.
+
 ## Problem it solves
 When a service fails, the same alert can arrive many times and nobody may react. Alert Router merges repeated alerts and escalates unacknowledged ones to the next on-call person.
 
@@ -78,3 +83,4 @@ I used the Code0 VS Code extension for three tasks. My first attempt failed beca
 
 ## Other AI help
 I also used Claude for setup problems (MongoDB connection string, Atlas IP access list, folder structure), for the first version of the tests, and for fixing the Task 3 bugs. I ran every command myself and I can explain the duplicate merging, the escalation timer, the validation and the tests.
+
